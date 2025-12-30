@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header success">
+            <h1>✅ Data Berhasil Dikirim!</h1>
+            <p class="subtitle">Berikut adalah data yang Anda kirim:</p>
+        </div>
+        
+        <div class="result-container">
+            <div class="data-card">
+                <div class="data-item">
+                    <span class="label">Nama:</span>
+                    <span class="value">{{ nama }}</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Usia:</span>
+                    <span class="value">{{ usia }} tahun</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Email:</span>
+                    <span class="value">{{ email }}</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Pesan:</span>
+                    <span class="value">{{ pesan if pesan else "Tidak ada pesan" }}</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/" class="btn-back">Kembali ke Form</a>
+                <button onclick="window.print()" class="btn-print">Cetak Data</button>
+            </div>
+            
+            <div class="debug-info">
+                <p>Metode: <strong>POST</strong></p>
+                <p>Waktu: <strong>Sekarang</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
